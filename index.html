@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Die Atombombe: Physik, Aufbau & Simulation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="presentation-container">
+
+    <!-- FOLIE 1: Titel -->
+    <div class="slide active title-slide" id="slide-1">
+        <h1>Die Atombombe</h1>
+        <div class="title-subtitle">Aufbau · Funktion · Kettenreaktion · Geschichte</div>
+        <div style="font-size:2rem;color:#a5b1c2;margin-top:2rem;letter-spacing:3px;">von Maxi</div>
+    </div>
+
+    <!-- FOLIE 2: Historischer Kontext -->
+    <div class="slide" id="slide-2">
+        <h2>1. Historischer Hintergrund: Das Manhattan-Projekt</h2>
+        <div class="content-grid">
+            <div>
+                <p>Im Jahr 1938 entdeckten die deutschen Wissenschaftler <span class="highlight">Otto Hahn</span> und <span class="highlight">Fritz Straßmann</span>, dass Urankerne sich durch Neutronenbeschuss spalten lassen. Die theoretische Erklärung lieferte <span class="highlight">Lise Meitner</span>.</p>
+                <ul>
+                    <li><strong>1939:</strong> Albert Einstein schreibt einen Brief an US-Präsident Roosevelt und warnt vor der Möglichkeit einer deutschen Atombombe.</li>
+                    <li><strong>1942:</strong> Die USA starten das streng geheime <span class="highlight">Manhattan-Projekt</span> unter Leitung des Physikers J. Robert Oppenheimer. Ziel: eine Atombombe vor Nazi-Deutschland entwickeln.</li>
+                    <li><strong>16. Juli 1945:</strong> Erster erfolgreicher Atomtest in der Wüste New Mexicos: <span class="highlight">„Trinity"</span>. Sprengkraft: ca. 20 Kilotonnen TNT.</li>
+                    <li><strong>6. August 1945:</strong> Abwurf von „Little Boy" (Uran-Bombe) auf <span class="highlight">Hiroshima</span>. Ca. 80.000 Tote sofort.</li>
+                    <li><strong>9. August 1945:</strong> Abwurf von „Fat Man" (Plutonium-Bombe) auf <span class="highlight">Nagasaki</span>. Ca. 40.000 Tote sofort.</li>
+                </ul>
+            </div>
+            <div class="highlight-box" style="display:flex;flex-direction:column;gap:1.5rem;justify-content:center;">
+                <div style="background:rgba(0,243,255,0.05);border:2px solid rgba(0,243,255,0.2);border-radius:14px;padding:1.5rem;">
+                    <h3 style="color:var(--accent-glow);margin-bottom:0.8rem;font-size:1.5rem;">Beteiligte Wissenschaftler</h3>
+                    <ul style="font-size:1.15rem;">
+                        <li><strong>J. Robert Oppenheimer</strong> – Wissenschaftl. Leiter des Projekts</li>
+                        <li><strong>Enrico Fermi</strong> – Bau des ersten Kernreaktors</li>
+                        <li><strong>Niels Bohr</strong> – Grundlagen der Atomphysik</li>
+                        <li><strong>Klaus Fuchs</strong> – Physiker (spionierte später für UdSSR)</li>
+                    </ul>
+                </div>
+                <div style="background:rgba(255,76,60,0.05);border:2px solid rgba(255,76,60,0.2);border-radius:14px;padding:1.5rem;">
+                    <h3 style="color:var(--accent-red);margin-bottom:0.8rem;font-size:1.5rem;">Zahlen des Projekts</h3>
+                    <ul style="font-size:1.15rem;">
+                        <li>Über <strong>130.000 Mitarbeiter</strong> in 30 Standorten</li>
+                        <li>Kosten: ca. <strong>2 Mrd. US-Dollar</strong> (1945)</li>
+                        <li>Entwicklungszeit: <strong>3 Jahre</strong></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOLIE 3: Aufbau des Atoms -->
+    <div class="slide" id="slide-3">
+        <h2>2. Grundlage: Der Aufbau des Atoms</h2>
+        <div class="content-grid">
+            <div>
+                <p>Um die Kernspaltung zu verstehen, müssen wir zuerst wissen, wie ein Atom aufgebaut ist. Es besteht aus drei grundlegenden Teilchen:</p>
+                <ul>
+                    <li><strong>Protonen (+):</strong> Positiv geladene Teilchen im Atomkern. Ihre Anzahl bestimmt das chemische Element (z. B. Uran hat 92 Protonen).</li>
+                    <li><strong>Neutronen (neutral):</strong> Ungeladene Teilchen, ebenfalls im Kern. Zusammen mit den Protonen bilden sie den Atomkern (Nukleus). Verschiedene Versionen desselben Elements mit unterschiedlichen Neutronenzahlen nennt man <span class="highlight">Isotope</span>.</li>
+                    <li><strong>Elektronen (−):</strong> Negativ geladene Teilchen, die in Schalen um den Kern kreisen. Sie bestimmen das chemische Verhalten.</li>
+                    <li><strong>Starke Kernkraft:</strong> Eine fundamentale Naturkraft, die Protonen und Neutronen im Kern zusammenhält und dabei die elektromagnetische Abstoßung der Protonen überwindet. Bei schweren Kernen (z. B. Uran-235) ist dieser Zusammenhalt geschwächt — diese Kerne sind instabil und spaltbar.</li>
+                </ul>
+            </div>
+            <div style="background:#0d1117;border:3px solid rgba(0,243,255,0.2);border-radius:20px;padding:2.5rem;display:flex;align-items:center;justify-content:center;">
+                <svg viewBox="0 0 300 300" width="100%" height="auto">
+                    <defs>
+                        <radialGradient id="kernGrad" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#e74c3c"/>
+                            <stop offset="100%" stop-color="#8e1a0e"/>
+                        </radialGradient>
+                    </defs>
+                    <!-- Elektronen-Schalen -->
+                    <circle cx="150" cy="150" r="120" fill="none" stroke="#2c3e50" stroke-width="1.5" stroke-dasharray="6,4"/>
+                    <circle cx="150" cy="150" r="80" fill="none" stroke="#2c3e50" stroke-width="1.5" stroke-dasharray="6,4"/>
+                    <!-- Kern -->
+                    <circle cx="150" cy="150" r="30" fill="url(#kernGrad)" stroke="#e74c3c" stroke-width="2"/>
+                    <text x="150" y="146" fill="#fff" font-size="11" text-anchor="middle" font-weight="bold">92 P+</text>
+                    <text x="150" y="161" fill="#fff" font-size="11" text-anchor="middle">143 N</text>
+                    <!-- Elektronen -->
+                    <circle cx="150" cy="30" r="8" fill="#3498db" stroke="#2980b9" stroke-width="1.5"/>
+                    <circle cx="270" cy="150" r="8" fill="#3498db" stroke="#2980b9" stroke-width="1.5"/>
+                    <circle cx="150" cy="270" r="8" fill="#3498db" stroke="#2980b9" stroke-width="1.5"/>
+                    <circle cx="30" cy="150" r="8" fill="#3498db" stroke="#2980b9" stroke-width="1.5"/>
+                    <circle cx="85" cy="67" r="7" fill="#2ecc71" stroke="#27ae60" stroke-width="1.5"/>
+                    <circle cx="215" cy="67" r="7" fill="#2ecc71" stroke="#27ae60" stroke-width="1.5"/>
+                    <!-- Legenden -->
+                    <rect x="15" y="260" width="14" height="14" fill="#e74c3c" rx="2"/>
+                    <text x="35" y="272" fill="#fff" font-size="13">Kern (P+ & N)</text>
+                    <circle cx="22" cy="290" r="7" fill="#3498db"/>
+                    <text x="35" y="294" fill="#fff" font-size="13">Elektron (−)</text>
+                    <text x="150" y="10" fill="#00f3ff" font-size="15" text-anchor="middle" font-weight="bold">Uran-235 Atom</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOLIE 4: Kernspaltung Theorie -->
+    <div class="slide" id="slide-4">
+        <h2>3. Kernspaltung: Das physikalische Prinzip</h2>
+        <div class="content-wide">
+            <div class="highlight-box">
+                <p style="font-size:1.5rem;margin-bottom:2rem;">
+                    Wenn ein freies Neutron auf einen schweren, instabilen Atomkern wie <span class="highlight">Uran-235</span> trifft, kann es diesen spalten — mit enormen Folgen.
+                </p>
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:2rem;">
+                    <div style="background:rgba(0,243,255,0.06);border:2px solid rgba(0,243,255,0.2);border-radius:14px;padding:1.5rem;">
+                        <h3 style="color:var(--accent-glow);margin-bottom:1rem;font-size:1.4rem;">① Neutroneneinfang</h3>
+                        <p style="font-size:1.15rem;line-height:1.7;">Ein langsames oder schnelles Neutron trifft den Kern und wird von ihm verschluckt. Der Kern hat nun zu viel Energie und wird extrem instabil.</p>
+                    </div>
+                    <div style="background:rgba(255,240,31,0.06);border:2px solid rgba(255,240,31,0.2);border-radius:14px;padding:1.5rem;">
+                        <h3 style="color:var(--accent-yellow);margin-bottom:1rem;font-size:1.4rem;">② Vibration & Spaltung</h3>
+                        <p style="font-size:1.15rem;line-height:1.7;">Der Kern verformt sich wie ein schwingender Wassertropfen. Die elektromagnetische Abstoßung der Protonen überwindet die Kernkraft — der Kern zerreißt in zwei Bruchstücke (z. B. Barium-144 & Krypton-89).</p>
+                    </div>
+                    <div style="background:rgba(255,76,60,0.06);border:2px solid rgba(255,76,60,0.2);border-radius:14px;padding:1.5rem;">
+                        <h3 style="color:var(--accent-red);margin-bottom:1rem;font-size:1.4rem;">③ Massedefekt & Energie</h3>
+                        <p style="font-size:1.15rem;line-height:1.7;">Die Summe der Massen der Spaltprodukte ist etwas kleiner als die des ursprünglichen Kerns. Diese Massendifferenz (Massedefekt Δm) wird nach <span class="highlight">E = Δm · c²</span> in ca. <strong>200 Millionen Elektronenvolt</strong> (MeV) Energie umgewandelt.</p>
+                    </div>
+                </div>
+                <p style="font-size:1.3rem;margin-top:2rem;text-align:center;color:#a5b1c2;">
+                    Zum Vergleich: Eine chemische Verbrennung setzt pro Atom nur ca. <strong>1–4 eV</strong> frei — die Kernspaltung ist also etwa <span class="highlight">50 Millionen Mal energiereicher</span>.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOLIE 5: Kernspaltung Live-Simulation -->
+    <div class="slide" id="slide-5">
+        <h2>3. Live-Simulation: Kernspaltung von Uran-235</h2>
+        <div class="content-grid">
+            <div>
+                <p style="font-size:1.35rem;">Beobachte die Kernspaltung in Echtzeit. Benutze <strong>Slowmo</strong>, um jeden Schritt einzeln zu erklären:</p>
+                <ul style="font-size:1.15rem;">
+                    <li>Das <span style="color:#39ff14;font-weight:bold;">grüne Neutron</span> fliegt auf den <span style="color:#3498db;font-weight:bold;">blauen Kern</span> zu.</li>
+                    <li>Der Kern wird verschluckt und <strong>beginnt zu vibrieren</strong>.</li>
+                    <li>Der Kern <strong>zerreißt</strong> in <span style="color:#9b59b6;font-weight:bold;">Barium-144</span> und <span style="color:#f1c40f;font-weight:bold;">Krypton-89</span>.</li>
+                    <li>Drei neue <span style="color:#39ff14;font-weight:bold;">freie Neutronen</span> werden freigesetzt.</li>
+                    <li><strong>~200 MeV</strong> Energie wird schlagartig frei.</li>
+                </ul>
+
+            </div>
+            <div class="sim-container">
+                <div class="sim-stats">
+                    <div class="stat-item">Neutronen: <span id="fission-neutrons-count">0</span></div>
+                    <div class="stat-item">Energie: <span id="fission-energy">0 MeV</span></div>
+                </div>
+                <canvas id="fissionCanvas" width="580" height="360" class="sim-canvas"></canvas>
+                <div class="sim-controls">
+                    <button id="btn-fire-neutron" class="btn">Neutron abfeuern</button>
+                    <button id="btn-slowmo" class="btn">Slowmo: Aus</button>
+                    <button id="btn-reset-fission" class="btn btn-danger">Zurücksetzen</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOLIE 6: Kettenreaktion Theorie -->
+    <div class="slide" id="slide-6">
+        <h2>4. Die nukleare Kettenreaktion</h2>
+        <div class="content-wide">
+            <p style="font-size:1.4rem;margin-bottom:2rem;">
+                Eine einzige Spaltung genügt nicht für eine Explosion. Die freigesetzten Neutronen müssen lawinenartig weitere Kerne spalten — das ist die <span class="highlight">Kettenreaktion</span>.
+            </p>
+            <div style="display:grid;grid-template-columns:1.2fr 0.8fr;gap:3rem;align-items:start;">
+                <div>
+                    <ul>
+                        <li><strong>Multiplikationsfaktor k:</strong> Gibt an, wie viele Neutronen einer Generation die nächste Spaltungsgeneration auslösen:
+                            <br>• <span class="highlight">k &lt; 1</span> → Subkritisch: Reaktion stirbt ab (zu viele Neutronen entweichen)
+                            <br>• <span class="highlight">k = 1</span> → Kritisch: Stabile, kontrollierte Reaktion (Kernkraftwerk)
+                            <br>• <span class="highlight">k &gt; 1</span> → Superkritisch: Exponentielles Wachstum → Explosion
+                        </li>
+                        <li><strong>Kritische Masse:</strong> Die Mindestmenge spaltbaren Materials, bei der die Reaktion sich selbst trägt. Für reines Uran-235 ca. <span class="highlight">52 kg</span> (Kugel mit ~17 cm Radius). Mit Reflektoren deutlich weniger.</li>
+                        <li><strong>Neutronenreflektoren:</strong> Materialien wie Beryllium oder Uran-238 um den Kern zurückwerfende Neutronen wieder in den Kern — erhöht den k-Faktor ohne mehr Spaltmaterial.</li>
+                        <li><strong>Prompt-Neutronen:</strong> 99 % der Neutronen werden sofort freigesetzt — in Nanosekunden. Das macht die unkontrollierte Kettenreaktion so extrem schnell.</li>
+                    </ul>
+                </div>
+                <div style="background:rgba(0,243,255,0.04);border:2px solid rgba(0,243,255,0.15);border-radius:16px;padding:2rem;">
+                    <h3 style="color:var(--accent-glow);margin-bottom:1.2rem;font-size:1.5rem;">Zeitskala einer Atomexplosion</h3>
+                    <ul style="font-size:1.15rem;">
+                        <li><strong>0 ns:</strong> Erste Spaltung</li>
+                        <li><strong>~50 ns:</strong> 3 Generationen → 27 Spaltungen</li>
+                        <li><strong>~1 µs:</strong> ~80 Generationen → ca. 10²⁴ Spaltungen</li>
+                        <li><strong>~1 µs:</strong> Temperaturen von 10 Millionen Grad</li>
+                        <li><strong>~1 ms:</strong> Sichtbare Explosion und Druckwelle</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOLIE 7: Kettenreaktion Live-Simulation -->
+    <div class="slide" id="slide-7">
+        <h2>4. Live-Simulation: Kettenreaktion</h2>
+        <div class="content-grid">
+            <div>
+                <p style="font-size:1.35rem;">Teste verschiedene Zustände interaktiv — von subkritisch bis zur unkontrollierten Explosion:</p>
+                <ul style="font-size:1.15rem;">
+                    <li><strong>Atomdichte:</strong> Wie eng das Uran beieinander liegt. Zu geringe Dichte → Neutronen fliegen ins Leere.</li>
+                    <li><strong>Absorber (Steuerstäbe):</strong> Cadmium- oder Bor-Stäbe fangen Neutronen ab — so wird eine Reaktion kontrolliert oder gestoppt (Prinzip des Kernkraftwerks).</li>
+                </ul>
+                <div style="display:flex;flex-direction:column;gap:1rem;margin-top:1.5rem;">
+                    <div style="background:rgba(255,255,255,0.03);border:2px solid rgba(255,76,60,0.2);border-radius:12px;padding:1.2rem;">
+                        <strong style="color:var(--accent-red);">Versuch 1:</strong> Dichte 30%, keine Absorber → Reaktion verpufft (subkritisch)
+                    </div>
+                    <div style="background:rgba(255,255,255,0.03);border:2px solid rgba(255,240,31,0.2);border-radius:12px;padding:1.2rem;">
+                        <strong style="color:var(--accent-yellow);">Versuch 2:</strong> Dichte 70%, Absorber 60% → stabile Reaktion (Kraftwerk)
+                    </div>
+                    <div style="background:rgba(255,255,255,0.03);border:2px solid rgba(57,255,20,0.2);border-radius:12px;padding:1.2rem;">
+                        <strong style="color:var(--accent-green);">Versuch 3:</strong> Dichte 100%, Absorber 0% → unkontrollierte Explosion (Bombe)
+                    </div>
+                </div>
+            </div>
+            <div class="sim-container">
+                <div class="sim-stats">
+                    <div class="stat-item">Atome: <span id="chain-atoms">0</span></div>
+                    <div class="stat-item">Neutronen: <span id="chain-neutrons">0</span></div>
+                    <div class="stat-item">Spaltungen: <span id="chain-fissions">0</span></div>
+                </div>
+                <canvas id="chainCanvas" width="580" height="330" class="sim-canvas"></canvas>
+                <div class="sim-controls">
+                    <div class="slider-group">
+                        <label for="density-slider">Atomdichte: <span id="density-val">70</span>%</label>
+                        <input type="range" id="density-slider" min="20" max="120" value="70">
+                    </div>
+                    <div class="slider-group">
+                        <label for="moderator-slider">Absorber: <span id="moderator-val">0</span>%</label>
+                        <input type="range" id="moderator-slider" min="0" max="90" value="0">
+                    </div>
+                    <button id="btn-start-chain" class="btn">Zünden</button>
+                    <button id="btn-reset-chain" class="btn btn-danger">Reset</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOLIE 8: Kritische Masse & Konstruktionsproblem -->
+    <div class="slide" id="slide-8">
+        <h2>5. Das Konstruktionsproblem: Kritische Masse</h2>
+        <div class="content-wide">
+            <p style="font-size:1.4rem;margin-bottom:2rem;">
+                Die größte Herausforderung beim Bau einer Atombombe: Das Spaltmaterial darf <span class="highlight">vor der Zündung keinesfalls kritisch werden</span> — sonst explodiert die Bombe unkontrolliert beim Lagern oder Transport.
+            </p>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:2rem;">
+                <div style="background:rgba(255,255,255,0.03);border:2px solid rgba(0,243,255,0.15);border-radius:14px;padding:1.8rem;">
+                    <h3 style="color:var(--accent-glow);margin-bottom:1rem;font-size:1.4rem;">Das Problem</h3>
+                    <ul style="font-size:1.15rem;">
+                        <li>Für eine Explosion braucht man <strong>mindestens die kritische Masse</strong> an einem Ort.</li>
+                        <li>Liegt das Material in einer Kugel, ist die Oberfläche minimal und wenige Neutronen entweichen → geringste kritische Masse.</li>
+                        <li>Für Uran-235 liegt die kritische Masse bei ca. <span class="highlight">52 kg</span>, für Plutonium-239 bei nur ca. <span class="highlight">10 kg</span>.</li>
+                    </ul>
+                </div>
+                <div style="background:rgba(255,255,255,0.03);border:2px solid rgba(255,240,31,0.2);border-radius:14px;padding:1.8rem;">
+                    <h3 style="color:var(--accent-yellow);margin-bottom:1rem;font-size:1.4rem;">Die Lösung</h3>
+                    <ul style="font-size:1.15rem;">
+                        <li>Das Spaltmaterial wird in <strong>zwei oder mehr unterkritische Teile</strong> aufgeteilt.</li>
+                        <li>Getrennt passiert nichts. Erst beim Zusammenführen entsteht die überkritische Masse.</li>
+                        <li>Das Zusammenführen muss <strong>extrem schnell</strong> passieren (in Mikrosekunden), bevor eine Frühzündung die Bombe unkontrolliert auseinandertreibt.</li>
+                    </ul>
+                </div>
+                <div style="background:rgba(255,255,255,0.03);border:2px solid rgba(39,174,96,0.2);border-radius:14px;padding:1.8rem;">
+                    <h3 style="color:var(--accent-green);margin-bottom:1rem;font-size:1.4rem;">Zwei Lösungsansätze</h3>
+                    <ul style="font-size:1.15rem;">
+                        <li><strong>Kanonen-Prinzip:</strong> Ein Uranum-Stück auf ein anderes schießen (funktioniert nur mit U-235).</li>
+                        <li><strong>Implosions-Prinzip:</strong> Eine unterkritische Masse durch symmetrische Explosion von außen schlagartig verdichten (für Plutonium notwendig).</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOLIE 9: Aufbau Little Boy -->
+    <div class="slide" id="slide-9">
+        <h2>6. Aufbau: Das Kanonen-Prinzip — „Little Boy"</h2>
+        <!-- Große Grafik oben, volle Breite -->
+        <div class="diagram-card">
+            <svg viewBox="0 0 920 220" width="100%" height="auto">
+                <defs>
+                    <marker id="arrow9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#f1c40f"/>
+                    </marker>
+                    <radialGradient id="expGrad9" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#fff01f" stop-opacity="1"/>
+                        <stop offset="60%" stop-color="#e74c3c" stop-opacity="0.7"/>
+                        <stop offset="100%" stop-color="#e74c3c" stop-opacity="0"/>
+                    </radialGradient>
+                </defs>
+                <!-- Bombengehäuse -->
+                <rect x="10" y="35" width="790" height="150" rx="75" fill="#1c2833" stroke="#5d6d7e" stroke-width="3"/>
+                <!-- Rohr innen -->
+                <rect x="100" y="80" width="600" height="60" fill="#0a0d10" stroke="#2e4053" stroke-width="2"/>
+                <!-- Sprengstoff -->
+                <rect x="110" y="83" width="115" height="54" rx="5" fill="#c0392b" stroke="#e74c3c" stroke-width="2"/>
+                <text x="167" y="107" fill="#fff" font-size="17" text-anchor="middle" font-weight="bold">Spreng-</text>
+                <text x="167" y="126" fill="#fff" font-size="17" text-anchor="middle" font-weight="bold">stoff</text>
+                <!-- Projektil U-235 -->
+                <rect x="235" y="84" width="110" height="52" rx="7" fill="#1abc9c" stroke="#16a085" stroke-width="3"/>
+                <text x="290" y="108" fill="#000" font-size="18" text-anchor="middle" font-weight="bold">U-235</text>
+                <text x="290" y="126" fill="#000" font-size="14" text-anchor="middle">(Projektil)</text>
+                <!-- Pfeil -->
+                <line x1="355" y1="110" x2="490" y2="110" stroke="#f1c40f" stroke-width="6" marker-end="url(#arrow9)"/>
+                <text x="422" y="95" fill="#f1c40f" font-size="17" text-anchor="middle" font-weight="bold">Beschleunigung →</text>
+                <!-- Target U-235 -->
+                <rect x="503" y="82" width="100" height="56" rx="7" fill="#1abc9c" stroke="#16a085" stroke-width="3"/>
+                <text x="553" y="107" fill="#000" font-size="18" text-anchor="middle" font-weight="bold">U-235</text>
+                <text x="553" y="125" fill="#000" font-size="14" text-anchor="middle">(Target)</text>
+                <!-- Explosion -->
+                <circle cx="740" cy="110" r="68" fill="url(#expGrad9)"/>
+                <text x="740" y="103" fill="#fff" font-size="21" text-anchor="middle" font-weight="bold">KRITISCH!</text>
+                <text x="740" y="126" fill="#fff" font-size="18" text-anchor="middle">→ Zündung</text>
+                <!-- Heck -->
+                <polygon points="800,35 855,8 855,212 800,185" fill="#2c3e50" stroke="#5d6d7e" stroke-width="2"/>
+                <!-- Label -->
+                <text x="430" y="205" fill="#8899aa" font-size="15" text-anchor="middle">„Little Boy" – Hiroshima, 6. August 1945 – ca. 15 Kilotonnen TNT – Länge: 3 m – Gewicht: 4.400 kg</text>
+            </svg>
+        </div>
+        <!-- 3 Infokarten unten -->
+        <div class="cards-grid-3">
+            <div class="info-card info-card-cyan">
+                <h3>① Zwei unterkritische Teile</h3>
+                <p>Das Uran-235 ist in ein Projektil-Stück und ein Ziel-Stück aufgeteilt. Beide für sich allein sind unterkritisch — keine Reaktion möglich.</p>
+            </div>
+            <div class="info-card info-card-yellow">
+                <h3>② Schuss & Aufprall</h3>
+                <p>Der konventionelle Sprengstoff schießt das Projektil durch das Rohr auf das Target. Im Aufprallmoment vereinigen sich beide zu einer überkritischen Masse → sofortige Kettenreaktion.</p>
+            </div>
+            <div class="info-card info-card-red">
+                <h3>③ Nachteil: Ineffizient</h3>
+                <p>Nur ca. <strong>1,4 %</strong> des Urans spaltete sich. Der Mechanismus ist zu langsam — die Bombe zerstört sich selbst, bevor mehr Material reagieren kann. Nicht für Plutonium geeignet.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOLIE 10: Aufbau Fat Man -->
+    <div class="slide" id="slide-10">
+        <h2>6. Aufbau: Das Implosions-Prinzip — „Fat Man"</h2>
+        <div class="content-grid-fatman">
+            <!-- Großes SVG links -->
+            <div class="diagram-card-fatman">
+                <svg viewBox="0 0 400 430" width="100%" height="auto">
+                    <defs>
+                        <marker id="arrow10" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+                            <path d="M 0 0 L 10 5 L 0 10 z" fill="#f1c40f"/>
+                        </marker>
+                        <radialGradient id="coreGlow10" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#1abc9c" stop-opacity="1"/>
+                            <stop offset="100%" stop-color="#16a085" stop-opacity="0.7"/>
+                        </radialGradient>
+                    </defs>
+                    <!-- Äußeres Bombengehäuse -->
+                    <ellipse cx="200" cy="210" rx="188" ry="172" fill="#1c2833" stroke="#5d6d7e" stroke-width="3"/>
+                    <!-- Sprengstoff-Linsen (rot) -->
+                    <circle cx="200" cy="210" r="148" fill="#c0392b" stroke="#e74c3c" stroke-width="3"/>
+                    <text x="200" y="72" fill="#fff" font-size="16" text-anchor="middle" font-weight="bold">① Sprengstoff-Linsen</text>
+                    <!-- Neutronenreflektor (grau) -->
+                    <circle cx="200" cy="210" r="97" fill="#7f8c8d" stroke="#95a5a6" stroke-width="2.5"/>
+                    <text x="200" y="125" fill="#ecf0f1" font-size="14" text-anchor="middle" font-weight="bold">② Neutronenreflektor</text>
+                    <!-- Plutonium-Kern (grün) -->
+                    <circle cx="200" cy="210" r="52" fill="url(#coreGlow10)" stroke="#1abc9c" stroke-width="3"/>
+                    <text x="200" y="205" fill="#000" font-size="17" text-anchor="middle" font-weight="bold">③ Pu-239</text>
+                    <text x="200" y="222" fill="#000" font-size="13" text-anchor="middle">(Kern)</text>
+                    <!-- Initiator -->
+                    <circle cx="200" cy="210" r="13" fill="#f1c40f" stroke="#f39c12" stroke-width="2.5"/>
+                    <text x="200" y="262" fill="#f1c40f" font-size="13" text-anchor="middle" font-weight="bold">④ Initiator (Po/Be)</text>
+                    <!-- Implosions-Pfeile aus 8 Richtungen -->
+                    <line x1="200" y1="28" x2="200" y2="58" stroke="#f1c40f" stroke-width="4" marker-end="url(#arrow10)"/>
+                    <line x1="200" y1="392" x2="200" y2="362" stroke="#f1c40f" stroke-width="4" marker-end="url(#arrow10)"/>
+                    <line x1="18" y1="210" x2="48" y2="210" stroke="#f1c40f" stroke-width="4" marker-end="url(#arrow10)"/>
+                    <line x1="382" y1="210" x2="352" y2="210" stroke="#f1c40f" stroke-width="4" marker-end="url(#arrow10)"/>
+                    <line x1="55" y1="67" x2="82" y2="94" stroke="#f1c40f" stroke-width="3.5" marker-end="url(#arrow10)"/>
+                    <line x1="345" y1="67" x2="318" y2="94" stroke="#f1c40f" stroke-width="3.5" marker-end="url(#arrow10)"/>
+                    <line x1="55" y1="353" x2="82" y2="326" stroke="#f1c40f" stroke-width="3.5" marker-end="url(#arrow10)"/>
+                    <line x1="345" y1="353" x2="318" y2="326" stroke="#f1c40f" stroke-width="3.5" marker-end="url(#arrow10)"/>
+                    <text x="200" y="420" fill="#8899aa" font-size="13" text-anchor="middle">„Fat Man" – Nagasaki, 9. Aug. 1945 – ca. 21 kt – Gewicht: 4.700 kg</text>
+                </svg>
+            </div>
+            <!-- Infokarten rechts -->
+            <div class="info-list-fatman">
+                <div class="info-item-fatman info-item-cyan">
+                    <h3>① Sprengstoff-Linsen</h3>
+                    <p>Präzise geformte Explosivstoff-Segmente, die beim gleichzeitigen Zünden eine nach innen gerichtete Druckwelle erzeugen.</p>
+                </div>
+                <div class="info-item-fatman info-item-gray">
+                    <h3>② Neutronenreflektor</h3>
+                    <p>Aus Beryllium oder Uran-238. Reflektiert entweichende Neutronen zurück in den Kern — reduziert die kritische Masse um bis zu 70 %.</p>
+                </div>
+                <div class="info-item-fatman info-item-green">
+                    <h3>③ Plutonium-239 Kern</h3>
+                    <p>Unterkritische Hohlkugel. Durch die Implosion wird die Dichte so stark erhöht, dass die Masse schlagartig superkritisch wird (k ≫ 1).</p>
+                </div>
+                <div class="info-item-fatman info-item-yellow">
+                    <h3>④ Initiator (Polonium-Beryllium)</h3>
+                    <p>Schleust beim Aufprall der Druckwelle eine gezielte Neutronendosis in den Kern ein, um die Kettenreaktion zuverlässig zu starten.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOLIE 11: Wirkung der Atombombe -->
+    <div class="slide" id="slide-11">
+        <h2>7. Die Zerstörungskraft: Vier Wirkungsfaktoren</h2>
+        <div class="wirkung-grid">
+            <div class="wirkung-card wirkung-card-blue">
+                <h3>💥 Druckwelle — ca. 50 % der Energie</h3>
+                <p>Die schlagartige Ausdehnung erhitzter Luft erzeugt eine Überschall-Druckwelle. Sie reißt in einem Umkreis von <strong>3–4 km</strong> alle Gebäude nieder, erzeugt Windgeschwindigkeiten von über 800 km/h und ist die Hauptursache für Gebäudezerstörung.</p>
+            </div>
+            <div class="wirkung-card wirkung-card-orange">
+                <h3>🔥 Hitzestrahlung — ca. 35 % der Energie</h3>
+                <p>Im Feuerball entstehen Temperaturen von mehreren <strong>Millionen Grad</strong>. Die thermische Strahlung verursacht in einem Radius von bis zu <strong>10 km</strong> schwerste Verbrennungen, zündet Feuerstürme an und verdampft alles Brennbare in unmittelbarer Nähe.</p>
+            </div>
+            <div class="wirkung-card wirkung-card-purple">
+                <h3>☢ Sofortstrahlung — ca. 5 % der Energie</h3>
+                <p>Bei der Kernspaltung werden hochenergetische <strong>Gamma-Strahlung</strong> und <strong>Neutronen</strong> emittiert. Sie durchdringen Körper und zerstören DNA direkt — führt zu akuter Strahlenkrankheit und Tod innerhalb von Wochen, selbst bei Überlebenden ohne Verbrennungen.</p>
+            </div>
+            <div class="wirkung-card wirkung-card-red">
+                <h3>☁ Radioaktiver Fallout — ca. 10 % der Energie</h3>
+                <p>Radioaktive Spaltprodukte (u. a. <strong>Cäsium-137</strong>, <strong>Strontium-90</strong>, <strong>Iod-131</strong>) werden durch den Pilzwolken-Aufstieg in die Stratosphäre geschleudert. Sie können durch den Wind <strong>tausende Kilometer</strong> weit verteilt werden und Böden, Wasser und Nahrungsketten für <strong>Jahrzehnte</strong> radioaktiv kontaminieren.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOLIE 12: Fazit & Verantwortung -->
+    <div class="slide" id="slide-12">
+        <h2>8. Fazit: Wissenschaft & ethische Verantwortung</h2>
+        <div class="content-grid">
+            <div>
+                <p style="font-size:1.4rem;margin-bottom:2rem;">Die Atombombe markierte einen fundamentalen Einschnitt in die Geschichte der Menschheit. Mit ihrer Entwicklung endete der Zweite Weltkrieg — aber eine neue Ära der existenziellen Bedrohung begann.</p>
+                <ul>
+                    <li><strong>Oppenheimer und der „Trinity"-Test (1945):</strong> Beim Anblick der ersten Explosion soll Oppenheimer gedacht haben: <em>„Nun bin ich der Tod geworden, der Zerstörer der Welten."</em> (Zitat aus der Bhagavad-Gita)</li>
+                    <li><strong>Der Kalte Krieg (1947–1991):</strong> Das Wettrüsten zwischen USA und UdSSR gipfelte in über <strong>70.000 Atomsprengköpfen</strong> weltweit. Die Doktrin der gegenseitig zugesicherten Zerstörung (<strong>MAD</strong>) verhinderte einen direkten Krieg — aus Angst.</li>
+                    <li><strong>Kernwaffensperrvertrag (NPT, 1968):</strong> Internationales Abkommen zur Nichtweiterverbreitung von Kernwaffen. Heute unterzeichnet von 191 Staaten.</li>
+                    <li><strong>Heute:</strong> Noch ca. 12.500 Atomsprengköpfe existieren weltweit. 9 Länder besitzen Kernwaffen. Das Risiko bleibt real.</li>
+                </ul>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:1.8rem;justify-content:center;">
+                <div style="background:rgba(255,76,60,0.06);border:2px solid rgba(255,76,60,0.2);border-radius:16px;padding:2rem;">
+                    <h3 style="color:var(--accent-red);margin-bottom:1rem;font-size:1.5rem;">Mein Fazit</h3>
+                    <p style="font-size:1.2rem;line-height:1.8;color:#cbd5e1;">
+                        Die Atombombe ist das eindrücklichste Beispiel dafür, wie wissenschaftlicher Fortschritt ohne ethische Kontrolle zur <strong>größten Bedrohung für das menschliche Überleben</strong> werden kann. Die Verantwortung der Wissenschaft, der Politik und jedes Einzelnen ist es, dafür zu sorgen, dass dieses Wissen nie wieder zur Vernichtung eingesetzt wird.
+                    </p>
+                </div>
+                <div style="background:rgba(0,243,255,0.04);border:2px solid rgba(0,243,255,0.15);border-radius:16px;padding:1.5rem;text-align:center;">
+                    <p style="font-size:1.5rem;font-weight:bold;color:var(--accent-glow);margin-bottom:0.5rem;">Vielen Dank für eure Aufmerksamkeit!</p>
+                    <p style="font-size:1.2rem;color:#a5b1c2;">Habt ihr noch Fragen?</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav-controls" id="nav-controls">
+        <button class="nav-btn" id="btn-prev" title="Vorherige Folie">←</button>
+        <div class="slide-indicator"><span id="current-slide-num">1</span> / <span id="total-slides-num">12</span></div>
+        <button class="nav-btn" id="btn-next" title="Nächste Folie">→</button>
+        <button class="nav-btn" id="btn-fullscreen" title="Vollbildmodus" style="font-size: 1.3rem;">⛶</button>
+    </div>
+
+</div>
+    <script src="app.js"></script>
+</body>
+</html>
